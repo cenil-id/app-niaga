@@ -2,6 +2,20 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+
+  <style>
+html[data-popup] { background: #164391; }
+html[data-popup] body { visibility: hidden; }
+html[data-popup]::after { content: "Membuka halaman masuk..."; position: fixed; top: 45%; left: 0; right: 0; text-align: center; color: #fff; font: 16px sans-serif; }
+</style>
+<script>
+if (window.name === 'sso-login' && window.opener) {
+    document.documentElement.setAttribute('data-popup', '');
+    // tampilkan lagi kalau macet, agar pesan error terbaca
+    setTimeout(function () { document.documentElement.removeAttribute('data-popup'); }, 6000);
+}
+</script>
+  
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <meta name="description" content="Penjualan, distribusi, dan akuntansi dalam satu aplikasi berbasis DonatJS ">
 <title>Niaga</title>
