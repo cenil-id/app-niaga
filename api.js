@@ -180,6 +180,17 @@
         auth.controller.publik = function () { auth.shell('Profil publik', 'Belum tersedia.', ''); };
     } else {
         /* ---- klien SSO: tukar kode dari portal menjadi token ---- */
+
+       var POPUP = window.name === 'sso-login' && !!window.opener;
+var pindah = window.navigate;
+window.navigate = function (rute) {
+    if (!POPUP && !saya && /^auth\/login/.test(rute)) {
+        var w = window.open(location.pathname + '?auth/login/1', 'sso-login', 'width=480,height=680');
+        if (w) { w.focus(); return; }   // popup diblokir: lanjut cara biasa
+    }
+    return pindah.apply(this, arguments);
+};
+       
         var h = /^#sso=([\w-]+\.[\w-]+\.[\w-]+)&state=([a-f0-9]{32})$/.exec(location.hash);
         if (h) { history.replaceState(null, '', location.pathname + location.search); }
         S.terima = function () {
@@ -189,7 +200,12 @@
             if (!kode) { return S.gagal('Permintaan login tidak cocok.'); }
             auth.shell('Masuk', 'Memeriksa akun...', '');
             sso('tukar', { klien: DB, kode: kode })
-                .then(function (r) { return masuk(r.token); })
+                .then(function (r) {
+                    if (!POPUP) { return masuk(r.token); }
+                    simpanToken(r.token);
+                    window.opener.location.reload();
+                    window.close();
+                })
                 .catch(function (e) { S.gagal(e.message); });
         };
     }
