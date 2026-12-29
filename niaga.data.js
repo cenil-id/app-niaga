@@ -1,4 +1,4 @@
-// niaga.data.js - skema tabel Niaga. Isi data dimuat dari niaga-api oleh api.js.
+// niaga.data.js - skema tabel Niaga. Isi data dimuat dari API oleh api.js.
 var datasetVersi = "2026-12-28a";
 
 var dataset = {

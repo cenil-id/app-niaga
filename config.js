@@ -4,6 +4,9 @@
    appHitung = kolom hitung (hitung.js): kali | kurang | jumlah | n.
    appCetak = dokumen cetak (cetak/cetak.js). appLaporan = laporan (laporan.js). appBeranda = landing dan dashboard (beranda.js, notif.js).
    menuData = menu dan rute (menu.js). Skema tabel ada di niaga.data.js. */
+// backend: DonatJS API (dibaca api.js)
+var appApi = {"url": "https://api.cenil.id", "db": "niaga"};
+
 var appInfo = {
   "nama": "Niaga",
   "organisasi": "Usaha Niaga Contoh",
@@ -76,7 +79,7 @@ var appAkses = {
 };
 
 // Login lewat portal SSO; token dan data ditangani api.js
-var appSso = {"server": "https://sso.cenil.id/", "slug": "niaga", "app": "NIAGA"};
+var appSso = {"server": "https://sso.cenil.id/", "slug": "niaga", "app": "niaga"};
 
 // profil publik, kontak, dan izin pesan: sama dengan DonatJS Learn (komponen auth.js dan pesan.js)
 var profilPublik = {
