@@ -182,11 +182,12 @@
         /* ---- klien SSO: tukar kode dari portal menjadi token ---- */
 
        var POPUP = window.name === 'sso-login' && !!window.opener;
+var PWA = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 var pindah = window.navigate;
 window.navigate = function (rute) {
-    if (!POPUP && !saya && /^auth\/login/.test(rute)) {
+    if (!PWA && !POPUP && !saya && /^auth\/login/.test(rute)) {
         var w = window.open(location.pathname + '?auth/login/1', 'sso-login', 'width=480,height=680');
-        if (w) { w.focus(); return; }   // popup diblokir: lanjut cara biasa
+        if (w) { w.focus(); return; }
     }
     return pindah.apply(this, arguments);
 };
